@@ -1,0 +1,313 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Hero from '../../../components/Hero.astro';
+import Section from '../../../components/Section.astro';
+import ProcessCard from '../../../components/ProcessCard.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import QualityBadge from '../../../components/QualityBadge.astro';
+import Button from '../../../components/Button.astro';
+---
+
+<Layout 
+	title="Galerie - Magasin Moustoifa SARL"
+	description="Découvrez notre processus de production de clou de girofle des Comores en images. Collection, séchage, tri et conditionnement de qualité supérieure."
+>
+	<Hero 
+		title="Notre Galerie"
+		subtitle="Découvrez notre processus de production et la qualité exceptionnelle de nos épices de clou de girofle des Comores"
+		backgroundImage="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1920&h=1080&fit=crop&crop=center"
+		backgroundAlt="Processus de production du clou de girofle"
+		showParticles={false}
+	/>
+
+	<Section 
+		title="Notre Processus de Production"
+		background="white"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+					<!-- Harvest -->
+					<div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+						<div class="aspect-w-4 aspect-h-3 relative">
+							<img 
+								src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&h=400&fit=crop&crop=center" 
+								alt="Récolte de clous de girofle à la main"
+								class="w-full h-full object-cover"
+							>
+							<div class="absolute inset-0 bg-clove-gold/20 flex items-center justify-center">
+								<div class="text-center text-white">
+									<h3 class="text-xl font-semibold">Récolte</h3>
+									<p class="text-sm mt-2 opacity-90">Clous de girofle frais récoltés à la main</p>
+								</div>
+							</div>
+						</div>
+						<div class="absolute inset-0 bg-clove-brown/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+							<p class="text-white text-center p-4">
+								Récolte soigneuse des clous de girofle à maturité optimale dans les plantations des Comores
+							</p>
+						</div>
+					</div>
+
+					<!-- Drying -->
+					<div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+						<div class="aspect-w-4 aspect-h-3 relative">
+							<img 
+								src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?w=600&h=400&fit=crop&crop=center" 
+								alt="Séchage naturel des clous de girofle au soleil"
+								class="w-full h-full object-cover"
+							>
+							<div class="absolute inset-0 bg-organic-green/20 flex items-center justify-center">
+								<div class="text-center text-white">
+									<h3 class="text-xl font-semibold">Séchage</h3>
+									<p class="text-sm mt-2 opacity-90">Séchage naturel au soleil</p>
+								</div>
+							</div>
+						</div>
+						<div class="absolute inset-0 bg-organic-green/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+							<p class="text-white text-center p-4">
+								Séchage traditionnel au soleil pour préserver les arômes naturels et atteindre 10% d'humidité
+							</p>
+						</div>
+					</div>
+
+					<!-- Sorting -->
+					<div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+						<div class="aspect-w-4 aspect-h-3 relative">
+							<img 
+								src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=600&h=400&fit=crop&crop=center" 
+								alt="Tri et sélection manuelle des clous de girofle"
+								class="w-full h-full object-cover"
+							>
+							<div class="absolute inset-0 bg-ocean-blue/20 flex items-center justify-center">
+								<div class="text-center text-white">
+									<h3 class="text-xl font-semibold">Tri</h3>
+									<p class="text-sm mt-2 opacity-90">Sélection manuelle rigoureuse</p>
+								</div>
+							</div>
+						</div>
+						<div class="absolute inset-0 bg-ocean-blue/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+							<p class="text-white text-center p-4">
+								Tri minutieux pour sélectionner uniquement les clous de girofle de qualité supérieure
+							</p>
+						</div>
+					</div>
+
+					<!-- Packaging -->
+					<div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+						<div class="aspect-w-4 aspect-h-3 relative">
+							<img 
+								src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=400&fit=crop&crop=center" 
+								alt="Conditionnement professionnel des épices"
+								class="w-full h-full object-cover"
+							>
+							<div class="absolute inset-0 bg-clove-dark/20 flex items-center justify-center">
+								<div class="text-center text-white">
+									<h3 class="text-xl font-semibold">Conditionnement</h3>
+									<p class="text-sm mt-2 opacity-90">Emballage professionnel</p>
+								</div>
+							</div>
+						</div>
+						<div class="absolute inset-0 bg-clove-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+							<p class="text-white text-center p-4">
+								Conditionnement hermétique pour préserver la fraîcheur et faciliter le transport
+							</p>
+						</div>
+					</div>
+
+					<!-- Quality Control -->
+					<div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+						<div class="aspect-w-4 aspect-h-3 relative">
+							<img 
+								src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&h=400&fit=crop&crop=center" 
+								alt="Contrôle qualité et tests en laboratoire"
+								class="w-full h-full object-cover"
+							>
+							<div class="absolute inset-0 bg-clove-gold/20 flex items-center justify-center">
+								<div class="text-center text-white">
+									<h3 class="text-xl font-semibold">Contrôle Qualité</h3>
+									<p class="text-sm mt-2 opacity-90">Tests et certifications</p>
+								</div>
+							</div>
+						</div>
+						<div class="absolute inset-0 bg-clove-gold/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+							<p class="text-white text-center p-4">
+								Contrôles rigoureux pour garantir zéro pesticide et taux d'humidité optimal
+							</p>
+						</div>
+					</div>
+
+					<!-- Export -->
+					<div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+						<div class="aspect-w-4 aspect-h-3 relative">
+							<img 
+								src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&h=400&fit=crop&crop=center" 
+								alt="Export et livraison internationale"
+								class="w-full h-full object-cover"
+							>
+							<div class="absolute inset-0 bg-ocean-light/20 flex items-center justify-center">
+								<div class="text-center text-white">
+									<h3 class="text-xl font-semibold">Export</h3>
+									<p class="text-sm mt-2 opacity-90">Livraison internationale</p>
+								</div>
+							</div>
+						</div>
+						<div class="absolute inset-0 bg-ocean-light/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+							<p class="text-white text-center p-4">
+								Expédition sécurisée vers nos clients locaux et internationaux
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Products Showcase -->
+			<div class="mb-16">
+				<h2 class="text-3xl font-bold text-clove-dark text-center mb-12">
+					Nos Produits d'Excellence
+				</h2>
+				
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+					<!-- Clove Spices Display -->
+					<div class="text-center">
+						<div class="bg-gradient-to-br from-clove-gold/10 to-clove-brown/10 rounded-3xl p-8 mb-6">
+							<div class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6">
+								<img 
+									src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=300&h=300&fit=crop&crop=center" 
+									alt="Clous de girofle séchés de qualité premium"
+									class="w-full h-full object-cover"
+								>
+							</div>
+							<h3 class="text-2xl font-bold text-clove-dark mb-4">Clous de Girofle Séchés</h3>
+							<div class="space-y-3 text-sm text-clove-dark/70">
+								<div class="flex justify-between">
+									<span>Humidité:</span>
+									<span class="font-semibold text-ocean-blue">10%</span>
+								</div>
+								<div class="flex justify-between">
+									<span>Pesticides:</span>
+									<span class="font-semibold text-organic-green">0%</span>
+								</div>
+								<div class="flex justify-between">
+									<span>Origine:</span>
+									<span class="font-semibold">Comores</span>
+								</div>
+								<div class="flex justify-between">
+									<span>Traitement:</span>
+									<span class="font-semibold">Naturel</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Clove Stems Display -->
+					<div class="text-center">
+						<div class="bg-gradient-to-br from-organic-light/10 to-organic-green/10 rounded-3xl p-8 mb-6">
+							<div class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6">
+								<img 
+									src="https://images.unsplash.com/photo-1517976487492-5750f3195933?w=300&h=300&fit=crop&crop=center" 
+									alt="Tiges de clou de girofle pour usage industriel"
+									class="w-full h-full object-cover"
+								>
+							</div>
+							<h3 class="text-2xl font-bold text-clove-dark mb-4">Tiges de Clou de Girofle</h3>
+							<div class="space-y-3 text-sm text-clove-dark/70">
+								<div class="flex justify-between">
+									<span>Qualité:</span>
+									<span class="font-semibold text-clove-gold">Supérieure</span>
+								</div>
+								<div class="flex justify-between">
+									<span>Usage:</span>
+									<span class="font-semibold">Industriel</span>
+								</div>
+								<div class="flex justify-between">
+									<span>Séchage:</span>
+									<span class="font-semibold">Optimal</span>
+								</div>
+								<div class="flex justify-between">
+									<span>Conditionnement:</span>
+									<span class="font-semibold">Sur mesure</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Quality Certifications -->
+			<div class="text-center">
+				<h2 class="text-3xl font-bold text-clove-dark mb-12">
+					Nos Engagements Qualité
+				</h2>
+				
+				<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+					<div class="bg-organic-green/10 p-6 rounded-2xl">
+						<div class="w-16 h-16 bg-organic-green/20 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-2xl">🌱</span>
+						</div>
+						<h4 class="font-semibold text-clove-dark mb-2">100% Naturel</h4>
+						<p class="text-sm text-clove-dark/70">Aucun additif chimique</p>
+					</div>
+
+					<div class="bg-ocean-blue/10 p-6 rounded-2xl">
+						<div class="w-16 h-16 bg-ocean-blue/20 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-2xl">🛡️</span>
+						</div>
+						<h4 class="font-semibold text-clove-dark mb-2">Zéro Pesticide</h4>
+						<p class="text-sm text-clove-dark/70">Contrôlé et certifié</p>
+					</div>
+
+					<div class="bg-clove-gold/10 p-6 rounded-2xl">
+						<div class="w-16 h-16 bg-clove-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-2xl">💧</span>
+						</div>
+						<h4 class="font-semibold text-clove-dark mb-2">10% Humidité</h4>
+						<p class="text-sm text-clove-dark/70">Taux optimal garanti</p>
+					</div>
+
+					<div class="bg-clove-brown/10 p-6 rounded-2xl">
+						<div class="w-16 h-16 bg-clove-brown/20 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-2xl">⭐</span>
+						</div>
+						<h4 class="font-semibold text-clove-dark mb-2">Qualité Premium</h4>
+						<p class="text-sm text-clove-dark/70">Sélection rigoureuse</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section -->
+	<section class="py-20 bg-gradient-to-r from-clove-dark to-clove-brown text-white curved-section">
+		<div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+			<h2 class="text-3xl md:text-4xl font-bold mb-6">
+				Intéressé par nos produits ?
+			</h2>
+			<p class="text-xl mb-8 text-white/90">
+				Contactez-nous pour plus d'informations sur notre processus de production et nos tarifs
+			</p>
+			<a href="/fr/contact" class="bg-white text-clove-dark hover:bg-cream px-8 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+				Nous contacter
+			</a>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	// Add scroll animations
+	const observerOptions = {
+		threshold: 0.1,
+		rootMargin: '0px 0px -50px 0px'
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.style.animationName = 'fade-in-up';
+			}
+		});
+	}, observerOptions);
+
+	// Observe all sections for animation
+	document.querySelectorAll('section > div').forEach(el => {
+		observer.observe(el);
+	});
+</script>

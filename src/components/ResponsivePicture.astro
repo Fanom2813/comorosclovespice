@@ -1,0 +1,62 @@
+---
+export interface Props {
+	src: string;
+	alt: string;
+	class?: string;
+	loading?: 'lazy' | 'eager';
+	aspectRatio?: string;
+	sizes?: string;
+	priority?: boolean;
+}
+
+const {
+	src,
+	alt,
+	class: className = '',
+	loading = 'lazy',
+	aspectRatio = '16/9',
+	sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
+	priority = false
+} = Astro.props;
+
+// Generate optimized variants for different screen sizes
+const generateSrcSet = (baseSrc: string, widths: number[]) => {
+	if (!baseSrc.includes('unsplash.com')) return '';
+	
+	return widths
+		.map(width => {
+			const height = Math.round(width / (16/9)); // Default aspect ratio
+			return `${baseSrc}&w=${width}&h=${height}&fit=crop&crop=center&fm=webp&q=80 ${width}w`;
+		})
+		.join(', ');
+};
+
+const widths = [320, 640, 768, 1024, 1280, 1920];
+const srcSet = generateSrcSet(src, widths);
+
+// Default image for browsers that don't support srcset
+const defaultWidth = 1024;
+const defaultHeight = Math.round(defaultWidth / (16/9));
+const defaultSrc = src.includes('unsplash.com') 
+	? `${src}&w=${defaultWidth}&h=${defaultHeight}&fit=crop&crop=center&fm=webp&q=80`
+	: src;
+---
+
+<picture class={className}>
+	{srcSet && (
+		<source 
+			srcset={srcSet}
+			sizes={sizes}
+			type="image/webp"
+		/>
+	)}
+	<img 
+		src={defaultSrc}
+		alt={alt}
+		loading={priority ? 'eager' : loading}
+		decoding="async"
+		class="w-full h-full object-cover"
+		style={`aspect-ratio: ${aspectRatio};`}
+		{...(priority && { fetchpriority: 'high' })}
+	/>
+</picture>

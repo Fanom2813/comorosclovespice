@@ -1,0 +1,178 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import QualityBadge from '../../components/QualityBadge.astro';
+import Button from '../../components/Button.astro';
+---
+
+<Layout 
+	title="Magasin Moustoifa SARL - Épices de Clou de Girofle des Comores"
+	description="Spécialiste en clou de girofle des Comores depuis plus de 8 ans. Produits de qualité supérieure, zéro pesticide, 10% d'humidité. Export local et international."
+>
+	<Hero 
+		title="<span class='block'>Magasin</span><span class='block text-clove-gold'>Moustoifa SARL</span>"
+		subtitle="Spécialiste en épices de <strong>clou de girofle des Comores</strong> depuis plus de 8 ans"
+		backgroundImage="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1920&h=1080&fit=crop&crop=center"
+		backgroundAlt="Plantation de clous de girofle des Comores"
+		primaryButtonText="Découvrir nos produits"
+		primaryButtonHref="#about"
+		secondaryButtonText="Nous contacter"
+		secondaryButtonHref="/fr/contact"
+		badges={[
+			{ text: "✓ Zéro Pesticide", color: "green" },
+			{ text: "✓ 10% Humidité", color: "blue" },
+			{ text: "✓ Qualité Supérieure", color: "gold" }
+		]}
+	/>
+
+	<Section 
+		id="about"
+		title="Notre Expertise depuis 8 ans"
+		subtitle="Spécialisés dans la collecte, le tri, l'emballage et la fourniture d'épices de clou de girofle et de tiges de clou de girofle de qualité supérieure des Comores."
+		background="white"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+			<QualityBadge 
+				icon="🏆"
+				title="8+ Années d'Expérience"
+				description="Plus de 8 ans d'expertise dans le domaine des épices de clou de girofle des Comores."
+				colorScheme="gold"
+				size="lg"
+			/>
+			<QualityBadge 
+				icon="🌿"
+				title="Qualité Garantie"
+				description="Produits zéro pesticide avec un taux d'humidité optimal de 10% pour une qualité exceptionnelle."
+				colorScheme="green"
+				size="lg"
+			/>
+			<QualityBadge 
+				icon="🌍"
+				title="Export International"
+				description="Fourniture vers les marchés locaux et internationaux avec une logistique optimisée."
+				colorScheme="blue"
+				size="lg"
+			/>
+		</div>
+	</Section>
+
+	<Section 
+		title="Nos Produits d'Excellence"
+		subtitle="Nous exportons uniquement des épices de clou de girofle séchées et des tiges de clou de girofle de la plus haute qualité."
+		background="gradient"
+		maxWidth="lg"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+			<ProductCard 
+				title="Clou de Girofle"
+				description="Épices de clou de girofle séchées de qualité supérieure, récoltées et traitées avec soin dans les Comores."
+				image="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200&h=200&fit=crop&crop=center"
+				imageAlt="Clous de girofle séchés"
+				features={[
+					"Zéro pesticide",
+					"Séchage naturel", 
+					"Tri minutieux",
+					"Emballage professionnel"
+				]}
+				colorScheme="gold"
+			/>
+			<ProductCard 
+				title="Tiges de Clou de Girofle"
+				description="Tiges de clou de girofle séchées, parfaites pour les applications industrielles et commerciales."
+				image="https://images.unsplash.com/photo-1517976487492-5750f3195933?w=200&h=200&fit=crop&crop=center"
+				imageAlt="Tiges de clou de girofle"
+				features={[
+					"Qualité constante",
+					"Séchage optimal",
+					"Conditionnement adapté", 
+					"Livraison rapide"
+				]}
+				colorScheme="green"
+			/>
+		</div>
+	</Section>
+
+	<Section 
+		title="Notre Processus de Qualité"
+		subtitle="De la collecte à l'exportation, chaque étape est maîtrisée pour vous garantir la meilleure qualité."
+		background="white"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+			<div class="text-center">
+				<div class="w-16 h-16 bg-clove-gold rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					1
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">Collecte</h3>
+				<p class="text-sm text-clove-dark/70">
+					Collecte soigneuse des meilleurs clous de girofle des Comores
+				</p>
+			</div>
+			<div class="text-center">
+				<div class="w-16 h-16 bg-ocean-blue rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					2
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">Tri</h3>
+				<p class="text-sm text-clove-dark/70">
+					Tri minutieux pour sélectionner uniquement les produits de qualité supérieure
+				</p>
+			</div>
+			<div class="text-center">
+				<div class="w-16 h-16 bg-organic-green rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					3
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">Emballage</h3>
+				<p class="text-sm text-clove-dark/70">
+					Conditionnement professionnel pour préserver la fraîcheur et la qualité
+				</p>
+			</div>
+			<div class="text-center">
+				<div class="w-16 h-16 bg-clove-brown rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					4
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">Livraison</h3>
+				<p class="text-sm text-clove-dark/70">
+					Expédition sécurisée vers nos clients locaux et internationaux
+				</p>
+			</div>
+		</div>
+	</Section>
+
+	<Section 
+		title="Prêt à découvrir nos épices d'exception ?"
+		subtitle="Contactez-nous dès aujourd'hui pour vos commandes de clou de girofle des Comores"
+		background="dark"
+		maxWidth="lg"
+	>
+		<div class="flex flex-col sm:flex-row gap-4 justify-center">
+			<Button href="/fr/gallery" variant="primary">
+				Voir la galerie
+			</Button>
+			<Button href="/fr/contact" variant="ghost">
+				Demander un devis
+			</Button>
+		</div>
+	</Section>
+</Layout>
+
+<script>
+	// Add scroll animations
+	const observerOptions = {
+		threshold: 0.1,
+		rootMargin: '0px 0px -50px 0px'
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.style.animationName = 'fade-in-up';
+			}
+		});
+	}, observerOptions);
+
+	// Observe all sections for animation
+	document.querySelectorAll('section > div').forEach(el => {
+		observer.observe(el);
+	});
+</script>

@@ -1,0 +1,68 @@
+---
+export interface Props {
+	title?: string;
+	subtitle?: string;
+	background?: 'white' | 'gradient' | 'curved' | 'dark';
+	padding?: 'sm' | 'md' | 'lg';
+	id?: string;
+	centered?: boolean;
+	maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+}
+
+const {
+	title,
+	subtitle,
+	background = 'white',
+	padding = 'lg',
+	id,
+	centered = true,
+	maxWidth = 'xl'
+} = Astro.props;
+
+const backgroundClasses = {
+	white: 'bg-white',
+	gradient: 'bg-gradient-to-b from-ocean-blue/5 to-organic-green/5',
+	curved: 'bg-gradient-to-br from-organic-green/5 to-ocean-blue/5 curved-section',
+	dark: 'bg-gradient-to-r from-clove-dark to-clove-brown text-white'
+};
+
+const paddingClasses = {
+	sm: 'py-12',
+	md: 'py-16',
+	lg: 'py-20'
+};
+
+const maxWidthClasses = {
+	sm: 'max-w-3xl',
+	md: 'max-w-5xl',
+	lg: 'max-w-6xl',
+	xl: 'max-w-7xl',
+	'2xl': 'max-w-screen-2xl'
+};
+
+const textColorClass = background === 'dark' ? 'text-white' : 'text-clove-dark';
+const subtitleColorClass = background === 'dark' ? 'text-white/90' : 'text-clove-dark/70';
+---
+
+<section 
+	class={`${backgroundClasses[background]} ${paddingClasses[padding]}`}
+	{...(id && { id })}
+>
+	<div class={`${maxWidthClasses[maxWidth]} mx-auto px-4 sm:px-6 lg:px-8`}>
+		{(title || subtitle) && (
+			<div class={`mb-16 ${centered ? 'text-center' : ''}`}>
+				{title && (
+					<h2 class={`text-3xl md:text-4xl font-bold ${textColorClass} mb-6`}>
+						{title}
+					</h2>
+				)}
+				{subtitle && (
+					<p class={`text-lg ${subtitleColorClass} ${centered ? 'max-w-3xl mx-auto' : ''}`}>
+						{subtitle}
+					</p>
+				)}
+			</div>
+		)}
+		<slot />
+	</div>
+</section>

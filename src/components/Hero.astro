@@ -1,0 +1,117 @@
+---
+import ResponsivePicture from './ResponsivePicture.astro';
+
+export interface Props {
+	title: string;
+	subtitle?: string;
+	backgroundImage: string;
+	backgroundAlt: string;
+	primaryButtonText?: string;
+	primaryButtonHref?: string;
+	secondaryButtonText?: string;
+	secondaryButtonHref?: string;
+	badges?: Array<{
+		text: string;
+		color: 'green' | 'blue' | 'gold';
+	}>;
+	showParticles?: boolean;
+	priority?: boolean;
+}
+
+const {
+	title,
+	subtitle,
+	backgroundImage,
+	backgroundAlt,
+	primaryButtonText,
+	primaryButtonHref,
+	secondaryButtonText,
+	secondaryButtonHref,
+	badges = [],
+	showParticles = true,
+	priority = true
+} = Astro.props;
+---
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+	<!-- Background Image -->
+	<div class="absolute inset-0">
+		<ResponsivePicture 
+			src={backgroundImage}
+			alt={backgroundAlt}
+			class="w-full h-full"
+			loading={priority ? 'eager' : 'lazy'}
+			aspectRatio="16/9"
+			sizes="100vw"
+			priority={priority}
+		/>
+		<div class="absolute inset-0 bg-gradient-to-br from-clove-brown/70 to-clove-dark/50"></div>
+	</div>
+
+	<!-- Floating Particles -->
+	{showParticles && (
+		<div class="absolute inset-0 pointer-events-none">
+			<div class="clove-particle" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+			<div class="clove-particle" style="top: 60%; left: 85%; animation-delay: -1s;"></div>
+			<div class="clove-particle" style="top: 30%; left: 70%; animation-delay: -2s;"></div>
+			<div class="clove-particle" style="top: 80%; left: 25%; animation-delay: -3s;"></div>
+			<div class="clove-particle" style="top: 15%; left: 60%; animation-delay: -4s;"></div>
+		</div>
+	)}
+
+	<!-- Content -->
+	<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+		<h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6" set:html={title}></h1>
+		
+		{subtitle && (
+			<p class="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto" set:html={subtitle}></p>
+		)}
+
+		<!-- Action Buttons -->
+		{(primaryButtonText || secondaryButtonText) && (
+			<div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+				{primaryButtonText && primaryButtonHref && (
+					<a 
+						href={primaryButtonHref} 
+						class="bg-clove-gold hover:bg-clove-brown text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105"
+					>
+						{primaryButtonText}
+					</a>
+				)}
+				{secondaryButtonText && secondaryButtonHref && (
+					<a 
+						href={secondaryButtonHref} 
+						class="border-2 border-white text-white hover:bg-white hover:text-clove-dark px-8 py-3 rounded-full font-semibold transition-all duration-300"
+					>
+						{secondaryButtonText}
+					</a>
+				)}
+			</div>
+		)}
+
+		<!-- Quality Badges -->
+		{badges.length > 0 && (
+			<div class="flex flex-wrap justify-center gap-6 text-sm">
+				{badges.map((badge) => (
+					<div 
+						class={`bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full border ${
+							badge.color === 'green' ? 'border-organic-green/20' :
+							badge.color === 'blue' ? 'border-ocean-blue/20' :
+							'border-clove-gold/20'
+						}`}
+					>
+						<span 
+							class={`font-semibold ${
+								badge.color === 'green' ? 'text-organic-green' :
+								badge.color === 'blue' ? 'text-ocean-blue' :
+								'text-clove-brown'
+							}`}
+						>
+							{badge.text}
+						</span>
+					</div>
+				))}
+			</div>
+		)}
+	</div>
+</section>

@@ -1,0 +1,178 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import QualityBadge from '../../components/QualityBadge.astro';
+import Button from '../../components/Button.astro';
+---
+
+<Layout 
+	title="متجر موستوعيفا المحدود - توابل القرنفل القمرية المميزة"
+	description="متخصص في توابل القرنفل القمرية لأكثر من 8 سنوات. منتجات عالية الجودة، صفر مبيدات حشرية، 10% رطوبة. تصدير محلي ودولي."
+>
+	<Hero 
+		title="<span class='block'>متجر</span><span class='block text-clove-gold'>موستوعيفا المحدود</span>"
+		subtitle="متخصص في <strong>توابل القرنفل القمرية</strong> لأكثر من 8 سنوات"
+		backgroundImage="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1920&h=1080&fit=crop&crop=center"
+		backgroundAlt="مزرعة القرنفل في جزر القمر"
+		primaryButtonText="اكتشف منتجاتنا"
+		primaryButtonHref="#about"
+		secondaryButtonText="اتصل بنا"
+		secondaryButtonHref="/ar/contact"
+		badges={[
+			{ text: "✓ صفر مبيدات", color: "green" },
+			{ text: "✓ 10% رطوبة", color: "blue" },
+			{ text: "✓ جودة فائقة", color: "gold" }
+		]}
+	/>
+
+	<Section 
+		id="about"
+		title="خبرتنا لأكثر من 8 سنوات"
+		subtitle="متخصصون في جمع وفرز وتعبئة وتوريد توابل القرنفل وسيقان القرنفل عالية الجودة من جزر القمر."
+		background="white"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+			<QualityBadge 
+				icon="🏆"
+				title="أكثر من 8 سنوات خبرة"
+				description="أكثر من 8 سنوات من الخبرة في مجال توابل القرنفل القمرية والتجارة الدولية."
+				colorScheme="gold"
+				size="lg"
+			/>
+			<QualityBadge 
+				icon="🌿"
+				title="جودة مضمونة"
+				description="منتجات صفر مبيدات حشرية بنسبة رطوبة مثلى 10% لمعايير جودة استثنائية."
+				colorScheme="green"
+				size="lg"
+			/>
+			<QualityBadge 
+				icon="🌍"
+				title="تصدير دولي"
+				description="التوريد إلى الأسواق المحلية والدولية مع حلول لوجستية محسّنة."
+				colorScheme="blue"
+				size="lg"
+			/>
+		</div>
+	</Section>
+
+	<Section 
+		title="منتجاتنا المميزة"
+		subtitle="نحن نصدر فقط أفضل توابل القرنفل المجففة وسيقان القرنفل ذات الجودة العالية."
+		background="gradient"
+		maxWidth="lg"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+			<ProductCard 
+				title="توابل القرنفل"
+				description="توابل القرنفل المجففة عالية الجودة، يتم حصادها ومعالجتها بعناية في جزر القمر."
+				image="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200&h=200&fit=crop&crop=center"
+				imageAlt="توابل القرنفل المجففة عالية الجودة"
+				features={[
+					"صفر مبيدات حشرية",
+					"تجفيف طبيعي", 
+					"فرز دقيق",
+					"تعبئة احترافية"
+				]}
+				colorScheme="gold"
+			/>
+			<ProductCard 
+				title="سيقان القرنفل"
+				description="سيقان القرنفل المجففة عالية الجودة، مثالية للتطبيقات الصناعية والتجارية."
+				image="https://images.unsplash.com/photo-1517976487492-5750f3195933?w=200&h=200&fit=crop&crop=center"
+				imageAlt="سيقان القرنفل عالية الجودة"
+				features={[
+					"جودة ثابتة",
+					"تجفيف مثالي",
+					"تكييف مناسب", 
+					"تسليم سريع"
+				]}
+				colorScheme="green"
+			/>
+		</div>
+	</Section>
+
+	<Section 
+		title="عملية الجودة لدينا"
+		subtitle="من الجمع إلى التصدير، كل خطوة متقنة لضمان أفضل جودة لك."
+		background="white"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+			<div class="text-center">
+				<div class="w-16 h-16 bg-clove-gold rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					1
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">الجمع</h3>
+				<p class="text-sm text-clove-dark/70">
+					جمع بعناية لأفضل توابل القرنفل من جزر القمر
+				</p>
+			</div>
+			<div class="text-center">
+				<div class="w-16 h-16 bg-ocean-blue rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					2
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">الفرز</h3>
+				<p class="text-sm text-clove-dark/70">
+					فرز دقيق لاختيار المنتجات عالية الجودة فقط
+				</p>
+			</div>
+			<div class="text-center">
+				<div class="w-16 h-16 bg-organic-green rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					3
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">التعبئة</h3>
+				<p class="text-sm text-clove-dark/70">
+					تعبئة احترافية للحفاظ على النضارة والجودة
+				</p>
+			</div>
+			<div class="text-center">
+				<div class="w-16 h-16 bg-clove-brown rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					4
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">التسليم</h3>
+				<p class="text-sm text-clove-dark/70">
+					شحن آمن لعملائنا المحليين والدوليين
+				</p>
+			</div>
+		</div>
+	</Section>
+
+	<Section 
+		title="هل أنت مستعد لاكتشاف توابلنا الاستثنائية؟"
+		subtitle="اتصل بنا اليوم لطلبات توابل القرنفل القمرية"
+		background="dark"
+		maxWidth="lg"
+	>
+		<div class="flex flex-col sm:flex-row gap-4 justify-center">
+			<Button href="/ar/gallery" variant="primary">
+				عرض المعرض
+			</Button>
+			<Button href="/ar/contact" variant="ghost">
+				طلب عرض أسعار
+			</Button>
+		</div>
+	</Section>
+</Layout>
+
+<script>
+	// Add scroll animations
+	const observerOptions = {
+		threshold: 0.1,
+		rootMargin: '0px 0px -50px 0px'
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.style.animationName = 'fade-in-up';
+			}
+		});
+	}, observerOptions);
+
+	// Observe all sections for animation
+	document.querySelectorAll('section > div').forEach(el => {
+		observer.observe(el);
+	});
+</script>

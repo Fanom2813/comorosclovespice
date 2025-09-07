@@ -1,22 +1,171 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import '../styles/global.css';
+
+export interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = "Magasin Moustoifa SARL - Épices de Clou de Girofle des Comores", description = "Spécialiste en clou de girofle des Comores depuis plus de 8 ans. Produits de qualité supérieure, zéro pesticide, 10% d'humidité." } = Astro.props;
+
+const currentLocale = Astro.currentLocale || 'fr';
+const languages = {
+	fr: 'Français',
+	en: 'English', 
+	ar: 'العربية'
+};
+
+// Navigation translations
+const nav = {
+	fr: {
+		home: 'Accueil',
+		gallery: 'Galerie',
+		contact: 'Contact'
+	},
+	en: {
+		home: 'Home',
+		gallery: 'Gallery', 
+		contact: 'Contact'
+	},
+	ar: {
+		home: 'الرئيسية',
+		gallery: 'المعرض',
+		contact: 'اتصل بنا'
+	}
+};
+
+const currentNav = nav[currentLocale] || nav.fr;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang={currentLocale} dir={currentLocale === 'ar' ? 'rtl' : 'ltr'}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="description" content={description} />
+		
+		<!-- Hreflang tags for SEO -->
+		<link rel="alternate" hreflang="fr" href={getRelativeLocaleUrl('fr', '')} />
+		<link rel="alternate" hreflang="en" href={getRelativeLocaleUrl('en', '')} />
+		<link rel="alternate" hreflang="ar" href={getRelativeLocaleUrl('ar', '')} />
+		<link rel="alternate" hreflang="x-default" href={getRelativeLocaleUrl('fr', '')} />
+		
+		<title>{title}</title>
 	</head>
-	<body>
-		<slot />
+	<body class="min-h-screen bg-cream flex flex-col">
+		<!-- Navigation -->
+		<nav class="bg-white/95 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 shadow-sm">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="flex justify-between items-center h-16">
+					<!-- Logo -->
+					<div class="flex-shrink-0">
+						<a href={getRelativeLocaleUrl(currentLocale, '')} class="text-xl font-bold text-clove-dark">
+							Magasin Moustoifa
+						</a>
+					</div>
+
+					<!-- Navigation Links -->
+					<div class="hidden md:block">
+						<div class="ml-10 flex items-baseline space-x-8">
+							<a href={getRelativeLocaleUrl(currentLocale, '')} 
+							   class="text-clove-dark hover:text-ocean-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">
+								{currentNav.home}
+							</a>
+							<a href={getRelativeLocaleUrl(currentLocale, 'gallery')} 
+							   class="text-clove-dark hover:text-ocean-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">
+								{currentNav.gallery}
+							</a>
+							<a href={getRelativeLocaleUrl(currentLocale, 'contact')} 
+							   class="text-clove-dark hover:text-ocean-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">
+								{currentNav.contact}
+							</a>
+						</div>
+					</div>
+
+					<!-- Language Switcher -->
+					<div class="relative group">
+						<button class="text-clove-dark hover:text-ocean-blue px-3 py-2 rounded-md text-sm font-medium flex items-center gap-1">
+							{languages[currentLocale]}
+							<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+							</svg>
+						</button>
+						<div class="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+							{Object.entries(languages).map(([locale, label]) => (
+								locale !== currentLocale && (
+									<a href={getRelativeLocaleUrl(locale, '')} 
+									   class="block px-4 py-2 text-sm text-clove-dark hover:bg-gray-100 first:rounded-t-md last:rounded-b-md">
+										{label}
+									</a>
+								)
+							))}
+						</div>
+					</div>
+
+					<!-- Mobile menu button -->
+					<div class="md:hidden">
+						<button type="button" class="text-clove-dark hover:text-ocean-blue p-2" aria-label="Menu">
+							<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+							</svg>
+						</button>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<!-- Main Content -->
+		<main class="pt-16 flex-1">
+			<slot />
+		</main>
+
+		<!-- Footer -->
+		<footer class="bg-clove-dark text-cream relative overflow-hidden mt-auto">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+					<!-- Company Info -->
+					<div>
+						<h3 class="text-lg font-semibold mb-4">Magasin Moustoifa SARL</h3>
+						<p class="text-sm text-cream/80">
+							{currentLocale === 'fr' ? 'Spécialiste en épices de clou de girofle des Comores depuis plus de 8 ans.' :
+							 currentLocale === 'en' ? 'Comoros clove spice specialist for over 8 years.' :
+							 'متخصص في توابل القرنفل القمرية لأكثر من 8 سنوات.'}
+						</p>
+					</div>
+
+					<!-- Contact Info -->
+					<div>
+						<h3 class="text-lg font-semibold mb-4">
+							{currentLocale === 'fr' ? 'Contact' : currentLocale === 'en' ? 'Contact' : 'اتصل بنا'}
+						</h3>
+						<div class="space-y-2 text-sm text-cream/80">
+							<p>📞 +269 349 25 11</p>
+							<p>📞 +269 321 25 82</p>
+							<p>📞 +269 422 59 21</p>
+							<p>📍 {currentLocale === 'fr' ? 'Koki, Anjouan, Îles Comores' : currentLocale === 'en' ? 'Koki, Anjouan, Comoros Islands' : 'كوكي، أنجوان، جزر القمر'}</p>
+						</div>
+					</div>
+
+					<!-- Working Hours -->
+					<div>
+						<h3 class="text-lg font-semibold mb-4">
+							{currentLocale === 'fr' ? 'Horaires' : currentLocale === 'en' ? 'Hours' : 'ساعات العمل'}
+						</h3>
+						<p class="text-sm text-cream/80">
+							{currentLocale === 'fr' ? 'Lundi - Samedi' : currentLocale === 'en' ? 'Monday - Saturday' : 'الاثنين - السبت'}<br>
+							08:30 - 17:00
+						</p>
+					</div>
+				</div>
+
+				<!-- Copyright -->
+				<div class="border-t border-cream/20 mt-8 pt-8 text-center text-sm text-cream/60">
+					<p>© 2024 Magasin Moustoifa SARL. Created by OmarSfot</p>
+				</div>
+			</div>
+		</footer>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

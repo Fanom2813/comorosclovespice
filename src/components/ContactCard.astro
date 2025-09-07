@@ -1,0 +1,61 @@
+---
+export interface Props {
+	icon: string;
+	title: string;
+	colorScheme?: 'gold' | 'green' | 'blue' | 'cream';
+	items?: string[];
+	htmlContent?: string;
+}
+
+const {
+	icon,
+	title,
+	colorScheme = 'blue',
+	items = [],
+	htmlContent
+} = Astro.props;
+
+const colorClasses = {
+	gold: {
+		background: 'from-clove-gold/10 to-clove-brown/10',
+		iconContainer: 'bg-clove-gold/20'
+	},
+	green: {
+		background: 'from-organic-green/10 to-organic-light/10',
+		iconContainer: 'bg-organic-green/20'
+	},
+	blue: {
+		background: 'from-ocean-blue/10 to-ocean-light/10',
+		iconContainer: 'bg-ocean-blue/20'
+	},
+	cream: {
+		background: 'from-cream/50 to-sand/30',
+		iconContainer: 'bg-clove-brown/20'
+	}
+};
+---
+
+<div class={`bg-gradient-to-br ${colorClasses[colorScheme].background} p-6 rounded-2xl`}>
+	<div class="flex items-start gap-4">
+		<div class={`w-12 h-12 ${colorClasses[colorScheme].iconContainer} rounded-full flex items-center justify-center flex-shrink-0`}>
+			<span class="text-xl">{icon}</span>
+		</div>
+		<div>
+			<h3 class="font-semibold text-clove-dark mb-2">{title}</h3>
+			
+			{htmlContent && (
+				<div class="text-clove-dark/70" set:html={htmlContent}></div>
+			)}
+			
+			{items.length > 0 && (
+				<div class="space-y-1 text-clove-dark/70">
+					{items.map((item) => (
+						<p class="hover:text-ocean-blue transition-colors cursor-pointer" set:html={item}></p>
+					))}
+				</div>
+			)}
+			
+			<slot />
+		</div>
+	</div>
+</div>

@@ -1,0 +1,356 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout 
+	title="Contact - Magasin Moustoifa SARL"
+	description="Contactez Magasin Moustoifa SARL pour vos commandes de clou de girofle des Comores. Téléphone, horaires et localisation à Koki, Anjouan."
+>
+	<!-- Hero Section -->
+	<section class="relative py-20 bg-gradient-to-br from-clove-gold/20 to-ocean-blue/10 overflow-hidden">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<h1 class="text-4xl md:text-5xl font-bold text-clove-dark mb-6">
+				Contactez-nous
+			</h1>
+			<p class="text-xl text-clove-dark/80 max-w-3xl mx-auto">
+				Nous sommes là pour répondre à toutes vos questions sur nos épices de clou de girofle des Comores
+			</p>
+		</div>
+	</section>
+
+	<!-- Contact Information -->
+	<section class="py-20 bg-white">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+				<!-- Contact Form -->
+				<div>
+					<h2 class="text-3xl font-bold text-clove-dark mb-8">
+						Envoyez-nous un message
+					</h2>
+					
+					<form class="space-y-6" action="#" method="POST">
+						<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+							<div>
+								<label for="firstName" class="block text-sm font-medium text-clove-dark mb-2">
+									Prénom *
+								</label>
+								<input 
+									type="text" 
+									id="firstName" 
+									name="firstName" 
+									required
+									class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors"
+									placeholder="Votre prénom"
+								>
+							</div>
+							<div>
+								<label for="lastName" class="block text-sm font-medium text-clove-dark mb-2">
+									Nom *
+								</label>
+								<input 
+									type="text" 
+									id="lastName" 
+									name="lastName" 
+									required
+									class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors"
+									placeholder="Votre nom"
+								>
+							</div>
+						</div>
+
+						<div>
+							<label for="email" class="block text-sm font-medium text-clove-dark mb-2">
+								Email *
+							</label>
+							<input 
+								type="email" 
+								id="email" 
+								name="email" 
+								required
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors"
+								placeholder="votre@email.com"
+							>
+						</div>
+
+						<div>
+							<label for="phone" class="block text-sm font-medium text-clove-dark mb-2">
+								Téléphone
+							</label>
+							<input 
+								type="tel" 
+								id="phone" 
+								name="phone"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors"
+								placeholder="+269 XXX XX XX"
+							>
+						</div>
+
+						<div>
+							<label for="company" class="block text-sm font-medium text-clove-dark mb-2">
+								Entreprise
+							</label>
+							<input 
+								type="text" 
+								id="company" 
+								name="company"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors"
+								placeholder="Nom de votre entreprise"
+							>
+						</div>
+
+						<div>
+							<label for="subject" class="block text-sm font-medium text-clove-dark mb-2">
+								Sujet *
+							</label>
+							<select 
+								id="subject" 
+								name="subject" 
+								required
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors"
+							>
+								<option value="">Sélectionnez un sujet</option>
+								<option value="quote">Demande de devis</option>
+								<option value="info">Informations produits</option>
+								<option value="partnership">Partenariat</option>
+								<option value="quality">Questions qualité</option>
+								<option value="other">Autre</option>
+							</select>
+						</div>
+
+						<div>
+							<label for="message" class="block text-sm font-medium text-clove-dark mb-2">
+								Message *
+							</label>
+							<textarea 
+								id="message" 
+								name="message" 
+								required
+								rows="6"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors resize-none"
+								placeholder="Décrivez votre demande en détail..."
+							></textarea>
+						</div>
+
+						<button 
+							type="submit" 
+							class="w-full bg-clove-gold hover:bg-clove-brown text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105"
+						>
+							Envoyer le message
+						</button>
+					</form>
+				</div>
+
+				<!-- Contact Information -->
+				<div>
+					<h2 class="text-3xl font-bold text-clove-dark mb-8">
+						Nos informations de contact
+					</h2>
+
+					<!-- Contact Cards -->
+					<div class="space-y-6">
+						<!-- Phone Numbers -->
+						<div class="bg-gradient-to-br from-ocean-blue/10 to-ocean-light/10 p-6 rounded-2xl">
+							<div class="flex items-start gap-4">
+								<div class="w-12 h-12 bg-ocean-blue/20 rounded-full flex items-center justify-center flex-shrink-0">
+									<span class="text-xl">📞</span>
+								</div>
+								<div>
+									<h3 class="font-semibold text-clove-dark mb-2">Téléphone</h3>
+									<div class="space-y-1 text-clove-dark/70">
+										<p class="hover:text-ocean-blue transition-colors cursor-pointer">
+											<a href="tel:+26934925l1">+269 349 25 11</a>
+										</p>
+										<p class="hover:text-ocean-blue transition-colors cursor-pointer">
+											<a href="tel:+26932125822">+269 321 25 82</a>
+										</p>
+										<p class="hover:text-ocean-blue transition-colors cursor-pointer">
+											<a href="tel:+2694225921">+269 422 59 21</a>
+										</p>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Working Hours -->
+						<div class="bg-gradient-to-br from-clove-gold/10 to-clove-brown/10 p-6 rounded-2xl">
+							<div class="flex items-start gap-4">
+								<div class="w-12 h-12 bg-clove-gold/20 rounded-full flex items-center justify-center flex-shrink-0">
+									<span class="text-xl">🕒</span>
+								</div>
+								<div>
+									<h3 class="font-semibold text-clove-dark mb-2">Horaires d'ouverture</h3>
+									<div class="space-y-1 text-clove-dark/70">
+										<p><strong>Lundi - Samedi:</strong> 08:30 - 17:00</p>
+										<p><strong>Dimanche:</strong> Fermé</p>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Location -->
+						<div class="bg-gradient-to-br from-organic-green/10 to-organic-light/10 p-6 rounded-2xl">
+							<div class="flex items-start gap-4">
+								<div class="w-12 h-12 bg-organic-green/20 rounded-full flex items-center justify-center flex-shrink-0">
+									<span class="text-xl">📍</span>
+								</div>
+								<div>
+									<h3 class="font-semibold text-clove-dark mb-2">Localisation</h3>
+									<p class="text-clove-dark/70">
+										Koki, Anjouan<br>
+										Îles Comores
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Response Time -->
+						<div class="bg-gradient-to-br from-cream/50 to-sand/30 p-6 rounded-2xl">
+							<div class="flex items-start gap-4">
+								<div class="w-12 h-12 bg-clove-brown/20 rounded-full flex items-center justify-center flex-shrink-0">
+									<span class="text-xl">⚡</span>
+								</div>
+								<div>
+									<h3 class="font-semibold text-clove-dark mb-2">Temps de réponse</h3>
+									<p class="text-clove-dark/70">
+										Nous nous engageons à répondre à vos messages dans un délai de <strong>24 heures</strong> pendant les jours ouvrables.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Additional Information -->
+					<div class="mt-12 p-6 bg-gradient-to-r from-clove-dark/5 to-clove-brown/5 rounded-2xl">
+						<h3 class="font-semibold text-clove-dark mb-4">Informations importantes</h3>
+						<ul class="space-y-2 text-sm text-clove-dark/70">
+							<li class="flex items-start gap-2">
+								<span class="text-organic-green mt-0.5">✓</span>
+								Consultations gratuites sur nos produits
+							</li>
+							<li class="flex items-start gap-2">
+								<span class="text-organic-green mt-0.5">✓</span>
+								Devis personnalisés selon vos besoins
+							</li>
+							<li class="flex items-start gap-2">
+								<span class="text-organic-green mt-0.5">✓</span>
+								Échantillons disponibles sur demande
+							</li>
+							<li class="flex items-start gap-2">
+								<span class="text-organic-green mt-0.5">✓</span>
+								Support export pour clients internationaux
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Quality Guarantee Section -->
+	<section class="py-20 bg-gradient-to-br from-organic-green/5 to-ocean-blue/5 curved-section">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-clove-dark mb-6">
+					Pourquoi nous choisir ?
+				</h2>
+				<p class="text-lg text-clove-dark/70 max-w-3xl mx-auto">
+					Notre engagement envers la qualité et la satisfaction client depuis plus de 8 ans
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+				<div class="text-center">
+					<div class="w-16 h-16 bg-clove-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+						<span class="text-2xl">🏆</span>
+					</div>
+					<h3 class="font-semibold text-clove-dark mb-2">8+ Ans d'Expérience</h3>
+					<p class="text-sm text-clove-dark/70">Expertise reconnue dans le domaine</p>
+				</div>
+
+				<div class="text-center">
+					<div class="w-16 h-16 bg-organic-green/20 rounded-full flex items-center justify-center mx-auto mb-4">
+						<span class="text-2xl">🌿</span>
+					</div>
+					<h3 class="font-semibold text-clove-dark mb-2">Qualité Garantie</h3>
+					<p class="text-sm text-clove-dark/70">Zéro pesticide, 10% humidité</p>
+				</div>
+
+				<div class="text-center">
+					<div class="w-16 h-16 bg-ocean-blue/20 rounded-full flex items-center justify-center mx-auto mb-4">
+						<span class="text-2xl">🌍</span>
+					</div>
+					<h3 class="font-semibold text-clove-dark mb-2">Export International</h3>
+					<p class="text-sm text-clove-dark/70">Livraison dans le monde entier</p>
+				</div>
+
+				<div class="text-center">
+					<div class="w-16 h-16 bg-clove-brown/20 rounded-full flex items-center justify-center mx-auto mb-4">
+						<span class="text-2xl">🤝</span>
+					</div>
+					<h3 class="font-semibold text-clove-dark mb-2">Service Client</h3>
+					<p class="text-sm text-clove-dark/70">Support personnalisé et réactif</p>
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	// Add scroll animations
+	const observerOptions = {
+		threshold: 0.1,
+		rootMargin: '0px 0px -50px 0px'
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.style.animationName = 'fade-in-up';
+			}
+		});
+	}, observerOptions);
+
+	// Observe all sections for animation
+	document.querySelectorAll('section > div').forEach(el => {
+		observer.observe(el);
+	});
+
+	// Form validation and enhancement
+	const form = document.querySelector('form');
+	const inputs = form.querySelectorAll('input, select, textarea');
+
+	inputs.forEach(input => {
+		input.addEventListener('focus', () => {
+			input.parentElement.classList.add('focused');
+		});
+
+		input.addEventListener('blur', () => {
+			input.parentElement.classList.remove('focused');
+		});
+	});
+
+	form.addEventListener('submit', (e) => {
+		e.preventDefault();
+		
+		// Simple form validation
+		let isValid = true;
+		const requiredFields = form.querySelectorAll('[required]');
+		
+		requiredFields.forEach(field => {
+			if (!field.value.trim()) {
+				field.classList.add('border-red-500');
+				isValid = false;
+			} else {
+				field.classList.remove('border-red-500');
+			}
+		});
+
+		if (isValid) {
+			// Here you would normally send the form data to your server
+			alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+			form.reset();
+		} else {
+			alert('Veuillez remplir tous les champs obligatoires.');
+		}
+	});
+</script>

@@ -1,0 +1,178 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import QualityBadge from '../../components/QualityBadge.astro';
+import Button from '../../components/Button.astro';
+---
+
+<Layout 
+	title="Magasin Moustoifa SARL - Premium Comoros Clove Spices"
+	description="Comoros clove spice specialist for over 8 years. Superior quality products, zero pesticide, 10% moisture content. Local and international export."
+>
+	<Hero 
+		title="<span class='block'>Magasin</span><span class='block text-clove-gold'>Moustoifa SARL</span>"
+		subtitle="<strong>Comoros clove spice</strong> specialist for over 8 years"
+		backgroundImage="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1920&h=1080&fit=crop&crop=center"
+		backgroundAlt="Comoros clove plantation"
+		primaryButtonText="Discover our products"
+		primaryButtonHref="#about"
+		secondaryButtonText="Contact us"
+		secondaryButtonHref="/en/contact"
+		badges={[
+			{ text: "✓ Zero Pesticide", color: "green" },
+			{ text: "✓ 10% Moisture", color: "blue" },
+			{ text: "✓ Premium Quality", color: "gold" }
+		]}
+	/>
+
+	<Section 
+		id="about"
+		title="Our 8+ Years of Expertise"
+		subtitle="Specialized in collecting, sorting, packing and supplying premium quality Comoros clove spices and clove stems."
+		background="white"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+			<QualityBadge 
+				icon="🏆"
+				title="8+ Years Experience"
+				description="Over 8 years of expertise in Comoros clove spice industry and international trade."
+				colorScheme="gold"
+				size="lg"
+			/>
+			<QualityBadge 
+				icon="🌿"
+				title="Guaranteed Quality"
+				description="Zero pesticide products with optimal 10% moisture content for exceptional quality standards."
+				colorScheme="green"
+				size="lg"
+			/>
+			<QualityBadge 
+				icon="🌍"
+				title="International Export"
+				description="Supplying to local and international markets with optimized logistics solutions."
+				colorScheme="blue"
+				size="lg"
+			/>
+		</div>
+	</Section>
+
+	<Section 
+		title="Our Premium Products"
+		subtitle="We export only the finest dried clove spices and clove stems of the highest quality."
+		background="gradient"
+		maxWidth="lg"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+			<ProductCard 
+				title="Clove Spices"
+				description="Premium quality dried clove spices, carefully harvested and processed in the Comoros Islands."
+				image="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200&h=200&fit=crop&crop=center"
+				imageAlt="Premium dried clove spices"
+				features={[
+					"Zero pesticide",
+					"Natural drying", 
+					"Careful sorting",
+					"Professional packaging"
+				]}
+				colorScheme="gold"
+			/>
+			<ProductCard 
+				title="Clove Stems"
+				description="High-quality dried clove stems, perfect for industrial and commercial applications."
+				image="https://images.unsplash.com/photo-1517976487492-5750f3195933?w=200&h=200&fit=crop&crop=center"
+				imageAlt="High-quality clove stems"
+				features={[
+					"Consistent quality",
+					"Optimal drying",
+					"Appropriate conditioning", 
+					"Fast delivery"
+				]}
+				colorScheme="green"
+			/>
+		</div>
+	</Section>
+
+	<Section 
+		title="Our Quality Process"
+		subtitle="From collection to export, every step is mastered to guarantee you the best quality."
+		background="white"
+	>
+		<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+			<div class="text-center">
+				<div class="w-16 h-16 bg-clove-gold rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					1
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">Collection</h3>
+				<p class="text-sm text-clove-dark/70">
+					Careful collection of the finest clove spices from the Comoros Islands
+				</p>
+			</div>
+			<div class="text-center">
+				<div class="w-16 h-16 bg-ocean-blue rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					2
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">Sorting</h3>
+				<p class="text-sm text-clove-dark/70">
+					Meticulous sorting to select only premium quality products
+				</p>
+			</div>
+			<div class="text-center">
+				<div class="w-16 h-16 bg-organic-green rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					3
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">Packaging</h3>
+				<p class="text-sm text-clove-dark/70">
+					Professional packaging to preserve freshness and maintain quality
+				</p>
+			</div>
+			<div class="text-center">
+				<div class="w-16 h-16 bg-clove-brown rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
+					4
+				</div>
+				<h3 class="text-lg font-semibold text-clove-dark mb-3">Delivery</h3>
+				<p class="text-sm text-clove-dark/70">
+					Secure shipping to our local and international clients
+				</p>
+			</div>
+		</div>
+	</Section>
+
+	<Section 
+		title="Ready to discover our exceptional spices?"
+		subtitle="Contact us today for your Comoros clove spice orders"
+		background="dark"
+		maxWidth="lg"
+	>
+		<div class="flex flex-col sm:flex-row gap-4 justify-center">
+			<Button href="/en/gallery" variant="primary">
+				View gallery
+			</Button>
+			<Button href="/en/contact" variant="ghost">
+				Request quote
+			</Button>
+		</div>
+	</Section>
+</Layout>
+
+<script>
+	// Add scroll animations
+	const observerOptions = {
+		threshold: 0.1,
+		rootMargin: '0px 0px -50px 0px'
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.style.animationName = 'fade-in-up';
+			}
+		});
+	}, observerOptions);
+
+	// Observe all sections for animation
+	document.querySelectorAll('section > div').forEach(el => {
+		observer.observe(el);
+	});
+</script>

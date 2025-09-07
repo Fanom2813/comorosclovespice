@@ -1,0 +1,363 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout 
+	title="اتصل بنا - متجر موستوعيفا المحدود"
+	description="اتصل بمتجر موستوعيفا المحدود لطلبات القرنفل القمرية. الهاتف والساعات والموقع في كوكي، أنجوان."
+>
+	<!-- Hero Section -->
+	<section class="relative py-20 bg-gradient-to-br from-clove-gold/20 to-ocean-blue/10 overflow-hidden">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<h1 class="text-4xl md:text-5xl font-bold text-clove-dark mb-6">
+				اتصل بنا
+			</h1>
+			<p class="text-xl text-clove-dark/80 max-w-3xl mx-auto">
+				نحن هنا للإجابة على جميع أسئلتك حول توابل القرنفل القمرية
+			</p>
+		</div>
+	</section>
+
+	<!-- Contact Information -->
+	<section class="py-20 bg-white">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+				<!-- Contact Form -->
+				<div dir="rtl">
+					<h2 class="text-3xl font-bold text-clove-dark mb-8">
+						أرسل لنا رسالة
+					</h2>
+					
+					<form class="space-y-6" action="#" method="POST">
+						<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+							<div>
+								<label for="firstName" class="block text-sm font-medium text-clove-dark mb-2">
+									الاسم الأول *
+								</label>
+								<input 
+									type="text" 
+									id="firstName" 
+									name="firstName" 
+									required
+									dir="rtl"
+									class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors text-right"
+									placeholder="اسمك الأول"
+								>
+							</div>
+							<div>
+								<label for="lastName" class="block text-sm font-medium text-clove-dark mb-2">
+									اسم العائلة *
+								</label>
+								<input 
+									type="text" 
+									id="lastName" 
+									name="lastName" 
+									required
+									dir="rtl"
+									class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors text-right"
+									placeholder="اسم عائلتك"
+								>
+							</div>
+						</div>
+
+						<div>
+							<label for="email" class="block text-sm font-medium text-clove-dark mb-2">
+								البريد الإلكتروني *
+							</label>
+							<input 
+								type="email" 
+								id="email" 
+								name="email" 
+								required
+								dir="ltr"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors text-left"
+								placeholder="your@email.com"
+							>
+						</div>
+
+						<div>
+							<label for="phone" class="block text-sm font-medium text-clove-dark mb-2">
+								الهاتف
+							</label>
+							<input 
+								type="tel" 
+								id="phone" 
+								name="phone"
+								dir="ltr"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors text-left"
+								placeholder="+269 XXX XX XX"
+							>
+						</div>
+
+						<div>
+							<label for="company" class="block text-sm font-medium text-clove-dark mb-2">
+								الشركة
+							</label>
+							<input 
+								type="text" 
+								id="company" 
+								name="company"
+								dir="rtl"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors text-right"
+								placeholder="اسم شركتك"
+							>
+						</div>
+
+						<div>
+							<label for="subject" class="block text-sm font-medium text-clove-dark mb-2">
+								الموضوع *
+							</label>
+							<select 
+								id="subject" 
+								name="subject" 
+								required
+								dir="rtl"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors text-right"
+							>
+								<option value="">اختر موضوع</option>
+								<option value="quote">طلب عرض سعر</option>
+								<option value="info">معلومات المنتج</option>
+								<option value="partnership">شراكة</option>
+								<option value="quality">أسئلة الجودة</option>
+								<option value="other">أخرى</option>
+							</select>
+						</div>
+
+						<div>
+							<label for="message" class="block text-sm font-medium text-clove-dark mb-2">
+								الرسالة *
+							</label>
+							<textarea 
+								id="message" 
+								name="message" 
+								required
+								rows="6"
+								dir="rtl"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-blue focus:border-transparent transition-colors resize-none text-right"
+								placeholder="اوصف طلبك بالتفصيل..."
+							></textarea>
+						</div>
+
+						<button 
+							type="submit" 
+							class="w-full bg-clove-gold hover:bg-clove-brown text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105"
+						>
+							إرسال الرسالة
+						</button>
+					</form>
+				</div>
+
+				<!-- Contact Information -->
+				<div dir="rtl">
+					<h2 class="text-3xl font-bold text-clove-dark mb-8">
+						معلومات الاتصال الخاصة بنا
+					</h2>
+
+					<!-- Contact Cards -->
+					<div class="space-y-6">
+						<!-- Phone Numbers -->
+						<div class="bg-gradient-to-br from-ocean-blue/10 to-ocean-light/10 p-6 rounded-2xl">
+							<div class="flex items-start gap-4">
+								<div class="w-12 h-12 bg-ocean-blue/20 rounded-full flex items-center justify-center flex-shrink-0">
+									<span class="text-xl">📞</span>
+								</div>
+								<div>
+									<h3 class="font-semibold text-clove-dark mb-2">الهاتف</h3>
+									<div class="space-y-1 text-clove-dark/70">
+										<p class="hover:text-ocean-blue transition-colors cursor-pointer">
+											<a href="tel:+26934925l1">+269 349 25 11</a>
+										</p>
+										<p class="hover:text-ocean-blue transition-colors cursor-pointer">
+											<a href="tel:+26932125822">+269 321 25 82</a>
+										</p>
+										<p class="hover:text-ocean-blue transition-colors cursor-pointer">
+											<a href="tel:+2694225921">+269 422 59 21</a>
+										</p>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Working Hours -->
+						<div class="bg-gradient-to-br from-clove-gold/10 to-clove-brown/10 p-6 rounded-2xl">
+							<div class="flex items-start gap-4">
+								<div class="w-12 h-12 bg-clove-gold/20 rounded-full flex items-center justify-center flex-shrink-0">
+									<span class="text-xl">🕒</span>
+								</div>
+								<div>
+									<h3 class="font-semibold text-clove-dark mb-2">ساعات العمل</h3>
+									<div class="space-y-1 text-clove-dark/70">
+										<p><strong>الاثنين - السبت:</strong> 08:30 - 17:00</p>
+										<p><strong>الأحد:</strong> مغلق</p>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Location -->
+						<div class="bg-gradient-to-br from-organic-green/10 to-organic-light/10 p-6 rounded-2xl">
+							<div class="flex items-start gap-4">
+								<div class="w-12 h-12 bg-organic-green/20 rounded-full flex items-center justify-center flex-shrink-0">
+									<span class="text-xl">📍</span>
+								</div>
+								<div>
+									<h3 class="font-semibold text-clove-dark mb-2">الموقع</h3>
+									<p class="text-clove-dark/70">
+										كوكي، أنجوان<br>
+										جزر القمر
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Response Time -->
+						<div class="bg-gradient-to-br from-cream/50 to-sand/30 p-6 rounded-2xl">
+							<div class="flex items-start gap-4">
+								<div class="w-12 h-12 bg-clove-brown/20 rounded-full flex items-center justify-center flex-shrink-0">
+									<span class="text-xl">⚡</span>
+								</div>
+								<div>
+									<h3 class="font-semibold text-clove-dark mb-2">وقت الاستجابة</h3>
+									<p class="text-clove-dark/70">
+										نحن ملتزمون بالرد على رسائلك في غضون <strong>24 ساعة</strong> خلال أيام العمل.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Additional Information -->
+					<div class="mt-12 p-6 bg-gradient-to-r from-clove-dark/5 to-clove-brown/5 rounded-2xl">
+						<h3 class="font-semibold text-clove-dark mb-4">معلومات مهمة</h3>
+						<ul class="space-y-2 text-sm text-clove-dark/70">
+							<li class="flex items-start gap-2">
+								<span class="text-organic-green mt-0.5">✓</span>
+								استشارات مجانية حول منتجاتنا
+							</li>
+							<li class="flex items-start gap-2">
+								<span class="text-organic-green mt-0.5">✓</span>
+								عروض أسعار شخصية حسب احتياجاتك
+							</li>
+							<li class="flex items-start gap-2">
+								<span class="text-organic-green mt-0.5">✓</span>
+								عينات متاحة عند الطلب
+							</li>
+							<li class="flex items-start gap-2">
+								<span class="text-organic-green mt-0.5">✓</span>
+								دعم التصدير للعملاء الدوليين
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Quality Guarantee Section -->
+	<section class="py-20 bg-gradient-to-br from-organic-green/5 to-ocean-blue/5 curved-section">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" dir="rtl">
+			<div class="text-center mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-clove-dark mb-6">
+					لماذا تختارنا؟
+				</h2>
+				<p class="text-lg text-clove-dark/70 max-w-3xl mx-auto">
+					التزامنا بالجودة ورضا العملاء لأكثر من 8 سنوات
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+				<div class="text-center">
+					<div class="w-16 h-16 bg-clove-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+						<span class="text-2xl">🏆</span>
+					</div>
+					<h3 class="font-semibold text-clove-dark mb-2">أكثر من 8 سنوات خبرة</h3>
+					<p class="text-sm text-clove-dark/70">خبرة معترف بها في المجال</p>
+				</div>
+
+				<div class="text-center">
+					<div class="w-16 h-16 bg-organic-green/20 rounded-full flex items-center justify-center mx-auto mb-4">
+						<span class="text-2xl">🌿</span>
+					</div>
+					<h3 class="font-semibold text-clove-dark mb-2">جودة مضمونة</h3>
+					<p class="text-sm text-clove-dark/70">صفر مبيدات، 10% رطوبة</p>
+				</div>
+
+				<div class="text-center">
+					<div class="w-16 h-16 bg-ocean-blue/20 rounded-full flex items-center justify-center mx-auto mb-4">
+						<span class="text-2xl">🌍</span>
+					</div>
+					<h3 class="font-semibold text-clove-dark mb-2">تصدير دولي</h3>
+					<p class="text-sm text-clove-dark/70">توصيل في جميع أنحاء العالم</p>
+				</div>
+
+				<div class="text-center">
+					<div class="w-16 h-16 bg-clove-brown/20 rounded-full flex items-center justify-center mx-auto mb-4">
+						<span class="text-2xl">🤝</span>
+					</div>
+					<h3 class="font-semibold text-clove-dark mb-2">خدمة العملاء</h3>
+					<p class="text-sm text-clove-dark/70">دعم شخصي ومتجاوب</p>
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	// Add scroll animations
+	const observerOptions = {
+		threshold: 0.1,
+		rootMargin: '0px 0px -50px 0px'
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.style.animationName = 'fade-in-up';
+			}
+		});
+	}, observerOptions);
+
+	// Observe all sections for animation
+	document.querySelectorAll('section > div').forEach(el => {
+		observer.observe(el);
+	});
+
+	// Form validation and enhancement
+	const form = document.querySelector('form');
+	const inputs = form.querySelectorAll('input, select, textarea');
+
+	inputs.forEach(input => {
+		input.addEventListener('focus', () => {
+			input.parentElement.classList.add('focused');
+		});
+
+		input.addEventListener('blur', () => {
+			input.parentElement.classList.remove('focused');
+		});
+	});
+
+	form.addEventListener('submit', (e) => {
+		e.preventDefault();
+		
+		// Simple form validation
+		let isValid = true;
+		const requiredFields = form.querySelectorAll('[required]');
+		
+		requiredFields.forEach(field => {
+			if (!field.value.trim()) {
+				field.classList.add('border-red-500');
+				isValid = false;
+			} else {
+				field.classList.remove('border-red-500');
+			}
+		});
+
+		if (isValid) {
+			// Here you would normally send the form data to your server
+			alert('شكراً لك على رسالتك! سنرد في أقرب وقت ممكن.');
+			form.reset();
+		} else {
+			alert('الرجاء ملء جميع الحقول المطلوبة.');
+		}
+	});
+</script>

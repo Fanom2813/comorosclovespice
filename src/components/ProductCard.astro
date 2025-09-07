@@ -1,0 +1,97 @@
+---
+import OptimizedImage from './OptimizedImage.astro';
+
+export interface Props {
+	title: string;
+	description: string;
+	image: string;
+	imageAlt: string;
+	features: string[];
+	colorScheme?: 'gold' | 'green' | 'blue';
+	specs?: Array<{
+		label: string;
+		value: string;
+		valueColor?: 'gold' | 'green' | 'blue';
+	}>;
+}
+
+const {
+	title,
+	description,
+	image,
+	imageAlt,
+	features,
+	colorScheme = 'gold',
+	specs = []
+} = Astro.props;
+
+const colorClasses = {
+	gold: {
+		background: 'from-clove-gold/10 to-clove-brown/10',
+		imageContainer: 'bg-clove-gold/20'
+	},
+	green: {
+		background: 'from-organic-light/10 to-organic-green/10',
+		imageContainer: 'bg-organic-green/20'
+	},
+	blue: {
+		background: 'from-ocean-light/10 to-ocean-blue/10',
+		imageContainer: 'bg-ocean-blue/20'
+	}
+};
+
+const getValueColor = (color?: string) => {
+	switch (color) {
+		case 'gold': return 'text-clove-gold';
+		case 'green': return 'text-organic-green';
+		case 'blue': return 'text-ocean-blue';
+		default: return 'text-clove-brown';
+	}
+};
+---
+
+<div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+	<div class="text-center">
+		<!-- Product Image -->
+		<div class="w-20 h-20 rounded-full overflow-hidden mx-auto mb-6">
+			<OptimizedImage 
+				src={image}
+				alt={imageAlt}
+				width={200}
+				height={200}
+				class="w-full h-full object-cover"
+				loading="lazy"
+				format="webp"
+				quality={85}
+				sizes="80px"
+			/>
+		</div>
+
+		<!-- Product Info -->
+		<h3 class="text-2xl font-bold text-clove-dark mb-4">{title}</h3>
+		<p class="text-clove-dark/70 mb-6">{description}</p>
+
+		<!-- Specifications -->
+		{specs.length > 0 && (
+			<div class="space-y-3 text-sm text-clove-dark/70 mb-6">
+				{specs.map((spec) => (
+					<div class="flex justify-between">
+						<span>{spec.label}:</span>
+						<span class={`font-semibold ${getValueColor(spec.valueColor)}`}>
+							{spec.value}
+						</span>
+					</div>
+				))}
+			</div>
+		)}
+
+		<!-- Features List -->
+		{features.length > 0 && (
+			<ul class="text-sm text-clove-dark/60 space-y-2">
+				{features.map((feature) => (
+					<li>✓ {feature}</li>
+				))}
+			</ul>
+		)}
+	</div>
+</div>

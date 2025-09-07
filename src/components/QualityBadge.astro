@@ -1,0 +1,68 @@
+---
+export interface Props {
+	icon: string;
+	title: string;
+	description: string;
+	colorScheme?: 'gold' | 'green' | 'blue' | 'brown';
+	size?: 'sm' | 'md' | 'lg';
+}
+
+const {
+	icon,
+	title,
+	description,
+	colorScheme = 'gold',
+	size = 'md'
+} = Astro.props;
+
+const colorClasses = {
+	gold: {
+		background: 'bg-clove-gold/10',
+		iconContainer: 'bg-clove-gold/20'
+	},
+	green: {
+		background: 'bg-organic-green/10',
+		iconContainer: 'bg-organic-green/20'
+	},
+	blue: {
+		background: 'bg-ocean-blue/10',
+		iconContainer: 'bg-ocean-blue/20'
+	},
+	brown: {
+		background: 'bg-clove-brown/10',
+		iconContainer: 'bg-clove-brown/20'
+	}
+};
+
+const sizeClasses = {
+	sm: {
+		container: 'p-4',
+		iconContainer: 'w-12 h-12',
+		icon: 'text-lg',
+		title: 'text-sm',
+		description: 'text-xs'
+	},
+	md: {
+		container: 'p-6',
+		iconContainer: 'w-16 h-16',
+		icon: 'text-2xl',
+		title: 'text-base',
+		description: 'text-sm'
+	},
+	lg: {
+		container: 'p-8',
+		iconContainer: 'w-20 h-20',
+		icon: 'text-3xl',
+		title: 'text-lg',
+		description: 'text-base'
+	}
+};
+---
+
+<div class={`${colorClasses[colorScheme].background} ${sizeClasses[size].container} rounded-2xl text-center`}>
+	<div class={`${colorClasses[colorScheme].iconContainer} ${sizeClasses[size].iconContainer} rounded-full flex items-center justify-center mx-auto mb-4`}>
+		<span class={`${sizeClasses[size].icon}`}>{icon}</span>
+	</div>
+	<h4 class={`font-semibold text-clove-dark mb-2 ${sizeClasses[size].title}`}>{title}</h4>
+	<p class={`text-clove-dark/70 ${sizeClasses[size].description}`}>{description}</p>
+</div>
