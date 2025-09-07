@@ -9,7 +9,8 @@ import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://comorosclovespice.github.io',
+  site: 'https://fanom2813.github.io',
+  base: '/comorosclovespice',
   output: 'static',
   i18n: {
     locales: ["fr", "en", "ar"],
